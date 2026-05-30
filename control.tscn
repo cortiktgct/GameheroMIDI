@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://csterem886ior"]
+
+[ext_resource type="SystemFont" uid="uid://dgs578yxj0p2f" path="res://mingliu.tres" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://cm707vc0hlh4k" path="res://button.gd" id="2_qtu10"]
+[ext_resource type="AudioStream" uid="uid://c2ifarx5bybgj" path="res://glassbreak.wav" id="3_ee4bf"]
+[ext_resource type="AudioStream" uid="uid://djl14uc3hm5qo" path="res://click.wav" id="4_ee4bf"]
+[ext_resource type="AudioStream" uid="uid://djymrghhkw3be" path="res://up.wav" id="5_kbped"]
+[ext_resource type="AudioStream" uid="uid://ivtojapifvgj" path="res://cancel.wav" id="6_fj5cn"]
+[ext_resource type="AudioStream" uid="uid://ffq61imf4ka6" path="res://check.wav" id="7_6a6wx"]
+[ext_resource type="AudioStream" uid="uid://deankv6dxsuuy" path="res://decheck.wav" id="8_sky72"]
+[ext_resource type="AudioStream" uid="uid://bdbqawqd7n8yj" path="res://save.wav" id="9_sky72"]
+
+[node name="Interface" type="Control" unique_id=1873466046]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_qtu10")
+
+[node name="Button" type="Button" parent="." unique_id=1120584880]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 9.0
+offset_right = 158.0
+offset_bottom = 69.0
+theme_override_fonts/font = ExtResource("1_0fbet")
+theme_override_font_sizes/font_size = 25
+text = "Open MIDI"
+
+[node name="Text" type="Label" parent="." unique_id=524581394]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 73.0
+offset_right = 238.0
+offset_bottom = 110.0
+theme_override_fonts/font = ExtResource("1_0fbet")
+theme_override_font_sizes/font_size = 14
+text = "MIDI will be exported straight to an RBXMX (XML) file"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Error" type="Label" parent="." unique_id=1091086797]
+visible = false
+layout_mode = 0
+offset_top = 74.0
+offset_right = 240.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_0fbet")
+theme_override_font_sizes/font_size = 24
+text = "OK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Base64" type="CheckBox" parent="." unique_id=1338157538]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 44.0
+offset_right = 237.0
+offset_bottom = 69.0
+theme_override_fonts/font = ExtResource("1_0fbet")
+text = "Base64"
+
+[node name="ErrorSFX" type="AudioStreamPlayer" parent="." unique_id=426622796]
+stream = ExtResource("3_ee4bf")
+volume_db = -9.0
+
+[node name="ButtonSFX" type="AudioStreamPlayer" parent="." unique_id=677593988]
+stream = ExtResource("4_ee4bf")
+volume_db = -9.0
+
+[node name="UpSFX" type="AudioStreamPlayer" parent="." unique_id=206312354]
+stream = ExtResource("5_kbped")
+volume_db = -9.0
+
+[node name="CancelSFX" type="AudioStreamPlayer" parent="." unique_id=1841805926]
+stream = ExtResource("6_fj5cn")
+volume_db = -9.0
+
+[node name="OpenDialog" type="NativeFileDialog" parent="." unique_id=294558352]
+title = "Open MIDI"
+mode_overrides_title = false
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mid, *.midi ; MIDI Files (*.mid, *.midi)")
+
+[node name="CheckboxSFX" type="AudioStreamPlayer" parent="." unique_id=516775917]
+stream = ExtResource("7_6a6wx")
+volume_db = -9.0
+
+[node name="Checkbox2SFX" type="AudioStreamPlayer" parent="." unique_id=46256964]
+stream = ExtResource("8_sky72")
+volume_db = -9.0
+
+[node name="SaveDialog" type="NativeFileDialog" parent="." unique_id=1714481822]
+title = "Save Roblox XML Model File"
+mode_overrides_title = false
+access = 2
+filters = PackedStringArray("*.rbxmx ; Roblox XML Model Files (*.rbxmx)")
+
+[node name="ErrorTimer" type="Timer" parent="." unique_id=2093081468]
+wait_time = 4.0
+one_shot = true
+
+[node name="SaveSFX" type="AudioStreamPlayer" parent="." unique_id=1689834930]
+stream = ExtResource("9_sky72")
+volume_db = -9.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="toggled" from="Base64" to="." method="_on_box_toggled"]
+[connection signal="canceled" from="OpenDialog" to="." method="_on_cancel"]
+[connection signal="file_selected" from="OpenDialog" to="." method="_on_open_file"]
+[connection signal="canceled" from="SaveDialog" to="." method="_on_cancel"]
+[connection signal="file_selected" from="SaveDialog" to="." method="_on_save_file"]
+[connection signal="timeout" from="ErrorTimer" to="." method="hide_error_message"]
